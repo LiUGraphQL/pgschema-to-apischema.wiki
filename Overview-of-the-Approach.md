@@ -280,6 +280,7 @@ input InputToUpdateBlogsEdgeFromBlogger {
     certainty:Int
     comment:String
 }
+```
 
 #### 5.6 Deleting an Edge
 The delete operations for the edges between bloggers and blogs will be defined as follows.
