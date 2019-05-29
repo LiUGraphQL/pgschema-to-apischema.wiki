@@ -94,14 +94,11 @@ Observe that the value type of the added field named `Bloggers` is a list of `Bl
 
 Perhaps this was not the intention and, instead, the relationship between `Blogger` objects and `Blog` objects was meant to be a one-to-many relationship. This could have been captured by adding the `@uniqueForTarget` directive to the field named `Blogs` in the DB schema (as described in the text before Example 7 of http://blog.liu.se/olafhartig/documents/graphql-schemas-for-property-graphs/). Assuming that there would be such a `@uniqueForTarget` directive, then the new field named `Blogger` that is added when extending the DB schema into the API schema would be defined differently:
 
-
-```
-type
 ```
 type Blog {
     Title: String!
     Text: String!
-    Bloggers: [Blogger]
+    Bloggers: Blogger
 }
 ```
 
