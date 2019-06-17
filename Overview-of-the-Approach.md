@@ -225,7 +225,7 @@ The update operations for `Blog` objects will be defined as follows.
 The `Blogger` object to be updated can be identified by the argument `ID`. The value of the argument `data` in this case is another input type that provides values for the fields to be modified. This input type is defined as follows.
 ```
 input InputToUpdateBlogger {
-    Name: String!
+    Name: String
     Blogs: [InputToConnectBlogsOfBlogger]
 }
 ```
