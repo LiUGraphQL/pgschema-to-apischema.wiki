@@ -263,6 +263,10 @@ The new input type for this operation, `_InputToCreateBlogsEdgeFromBlogger`, wil
 input _InputToCreateBlogsEdgeFromBlogger {
     sourceID: ID!   # assumed to be the ID of a Blogger object
     targetID: ID!   # assumed to be the ID of a Blog object
+    annotations: _InputToAnnotateBlogsEdgeFromBlogger!
+}
+
+input _InputToAnnotateBlogsEdgeFromBlogger {
     certainty: Int!
     comment: String
 }
