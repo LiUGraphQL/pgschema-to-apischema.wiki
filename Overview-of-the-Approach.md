@@ -217,6 +217,59 @@ input _InputToConnectBlogsOfBlogger {
 ```
 Notice that all fields that are mandatory in `Blogger` are also mandatory in `_InputToCreateBlogger` (and optional fields remain optional). Moreover, fields whose value type in `Blog` is a scalar type (or a list thereof) have the same value type in `_InputToCreateBlogger`. In contrast, fields that represent outgoing edges in `Blogger` have a new input type that can be used to create the corresponding outgoing edge(s). This can be done in one of two ways: either by identifying the target node of the edge via the `connect` field or by creating a new target node via the `create` field.
 
+Hence, the `createBlogger` operation then may be used as follows:
+```graphql
+mutation {
+    createBlogger(
+        data: {
+            name: "Robert"
+        }
+    ) {
+        id
+        name
+    }
+}
+```
+This example creates a new `Blogger` object with a `name` field but no edges to `Blog` objects, and then retrieves the ID and the `name` of this newly created `Blogger` object. Alternatively, we may also create a `Blogger` object with an edge to an existing `Blog` object:
+```graphql
+mutation {
+    createBlogger(
+        data: {
+            name: "Robert"
+            blogs: [
+                { connect: "361" }   # 361 is the ID of the Blog object that the new edge points to
+            ]
+        }
+    ) {
+        id
+        name
+    }
+}
+```
+Note that this example creates not only the new `Blogger` object but also a new edge. Yet another alternative is to also create a new `Blog` object within the operation:
+```graphql
+mutation {
+    createBlogger(
+        data: {
+            name: "Robert"
+            blogs: [
+                {                  # creates a new edge as well
+                    create: {      # as a new Blog object;
+                        title: "new blog"   # data of the new
+                        text: "..."         # Blog object
+                    }
+                }
+            ]
+        }
+    ) {
+        id
+        blogs {
+            id   # to also retrieve the ID of the newly created Blog object
+        }
+    }
+}
+```
+
 #### 5.2 Updating an Object
 The update operations for `Blog` objects will be defined as follows.
 ```
